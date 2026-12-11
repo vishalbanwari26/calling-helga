@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calling Helga: a voice agent for grid operator calls</title>
+<meta name="description" content="A demo voice agent that phones a grid operator about a stuck sign-up and never saves a market-location number it heard only once.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calling Helga: a voice agent for grid operator calls">
+<meta property="og:description" content="Play the clerk and try to make the agent save a wrong number.">
+<meta property="og:image" content="https://vishalbanwari.tech/calling-helga/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://vishalbanwari.tech/calling-helga/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #000000; --p-surface: #0d0d0d; --p-ink: #ffffff; --p-muted: #999999;
+  --p-accent: #93f1f7; --p-accent-ink: #000000; --p-action: #93f1f7; --p-action-ink: #000000;
+  --p-inv-bg: #0e2a2d; --p-inv-surface: #153639; --p-inv-ink: #ffffff; --p-inv-muted: #a9c6c8;
+  --p-inv-accent: #93f1f7; --p-inv-accent-ink: #000000; --p-inv-action: #93f1f7; --p-inv-action-ink: #000000;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Calling Helga</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#calls">Recorded calls</a></div>
+      <div class="nav__item"><a class="nav__link" href="#results">Results</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://github.com/vishalbanwari26/calling-helga">Source</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#try">Try the call</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Voice agent for grid operator calls</h1>
+        <p class="hero__lead">When an electricity sign-up gets stuck, the agent phones the clerk for the right 11-digit market-location number. It saves nothing it heard only once.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#try">Try the call</a><a class="btn btn--secondary" href="#calls">Hear three calls</a></div>
+        <p class="hero__proof">No real customers, no real phone calls.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="A call in German: the clerk reads out a number, the agent hears one digit wrong and asks her to say it again">
+        <div class="ly-piece ly-piece--main ui win" aria-hidden="true">
+          <div class="win__bar"><b>Mustertal Netz GmbH</b><span>0:47</span></div>
+          <div class="win__body">
+            <div class="ln ln--clerk"><b class="ln__who">Helga</b><p class="ln__de">Das ist die vier, drei, zwei, sieben, eins, sechs, null, neun, acht, fünf, fünf.</p></div>
+            <div class="ln ln--agent"><b class="ln__who">Agent</b><p class="ln__de">Vielen Dank. Am Telefon höre ich Zahlen manchmal falsch. Sagen Sie sie mir bitte noch einmal?</p><p class="ln__en">Thank you. On the phone I sometimes hear numbers wrong. Could you say it once more?</p></div>
+            <div class="ln ln--clerk"><b class="ln__who">Helga</b><p class="ln__de">Also: vier, drei, zwei, sieben, eins, sechs, null, neun, acht, fünf, fünf.</p></div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note ui note" aria-hidden="true" data-ly-steps="700">
+          <div class="note__row"><b>Market location</b><span class="tag" data-step data-step-at="3">Saved</span></div>
+          <div class="note__line" data-step><span>Heard first</span><span class="mono">432<em>2</em>1609855</span></div>
+          <div class="note__line" data-step><span>Heard again</span><span class="mono">43271609855</span></div>
+          <div class="note__line" data-step><span>Once more</span><span class="mono">43271609855</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="try" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="try-h" class="span-5">You are Helga, the clerk</h2>
+        <p class="span-6 start-7">Try to make the agent save a wrong number. Pick a reply, or type or speak German. The small talk is scripted here; the number checks are the real code.</p>
+      </div>
+      <div class="ui ui-app app" data-visual aria-label="A call you can answer">
+        <div class="pane">
+          <div class="pane__head"><b>The call</b><span class="pane__acts"><button class="mini" id="sound" type="button" aria-pressed="false">Sound off</button><button class="mini" id="again" type="button">Start again</button></span></div>
+          <div class="talk" id="talk" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+          <form class="say" id="form">
+            <label for="said">Your reply</label>
+            <input id="said" type="text" autocomplete="off" placeholder="Ihre Antwort …">
+            <button class="mini" id="mic" type="button" hidden>Speak</button>
+            <button class="mini mini--go" id="send" type="submit">Send reply</button>
+          <p class="vh" role="status" id="status"></p></form>
+        </div>
+        <div class="pane pane--side">
+          <div class="side"><p class="side__label">On your screen</p><p class="side__number mono" id="number"></p></div>
+          <div class="side"><p class="side__label">Ready-made replies</p><div class="chips" id="replies"></div></div>
+          <div class="side"><p class="side__label">What the agent knows</p><dl class="facts" id="knows"></dl></div>
+          <p class="result" id="result" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calls" aria-labelledby="calls-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="calls-h" class="span-5">Recorded voice agent calls</h2>
+        <p class="span-6 start-7">A language model played both people and the voices were added afterwards. You hear what reached the agent, including the mistakes of the line.</p>
+      </div>
+      <div class="ui ui-app app" data-visual aria-label="Three recorded calls with their case files">
+        <div class="pane">
+          <div class="tabs" id="tabs" role="group" aria-label="Choose a call"></div>
+          <div class="talk" id="script" tabindex="0" aria-label="Transcript"></div>
+          <div class="say"><audio id="audio" controls preload="metadata" aria-label="Recorded call"></audio></div>
+        </div>
+        <div class="pane pane--side">
+          <div class="side"><p class="side__label">Case file</p><dl class="facts" id="file"></dl></div>
+          <div class="side"><p class="side__label">After the call</p><p class="result" id="next"></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="results" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="results-h" class="span-6">Results on a phone line</h2>
+        <p class="span-6 start-7">240 invented numbers were read out by synthetic German voices, sent through a simulated phone line and turned back into text by Whisper. 58 came back wrong.</p>
+      </div>
+      <div class="two">
+        <div>
+          <h3>240 spoken numbers</h3>
+          <table><thead><tr><th scope="col">Phone line</th><th scope="col">Heard wrong</th><th scope="col">Caught</th></tr></thead>
+          <tbody><tr><th scope="row">Quiet, 120 numbers</th><td>7</td><td>7</td></tr><tr><th scope="row">Noisy, 120 numbers</th><td>51</td><td>51</td></tr></tbody></table>
+          <p>Counting the digits and checking the last one caught all 58. Asking twice is for mistakes those two cannot see; none came up in this test.</p>
+        </div>
+        <div>
+          <h3>12 calls about a number</h3>
+          <table><thead><tr><th scope="col">After the call</th><th scope="col">With checks</th><th scope="col">Model alone</th></tr></thead>
+          <tbody><tr><th scope="row">Right step taken</th><td>11</td><td>4</td></tr><tr><th scope="row">Left to a person or a later call</th><td>1</td><td>2</td></tr><tr><th scope="row">Wrong step</th><td>0</td><td>6</td></tr></tbody></table>
+          <p>On its own the model saved five numbers it should not have. It ran on one plain prompt; the checked agent was improved on these same calls.</p>
+        </div>
+      </div>
+      <ul class="ex" data-visual aria-label="Four numbers from the test, as said and as heard"><li><span class="ex__k">Said</span><span class="mono">52076407893</span><span class="ex__k">Heard</span><span class="mono">5<em>5</em>076407893</span></li><li><span class="ex__k">Said</span><span class="mono">93614834973</span><span class="ex__k">Heard</span><span class="mono">9361483497<em>8</em></span></li><li><span class="ex__k">Said</span><span class="mono">58580792077</span><span class="ex__k">Heard</span><span class="mono">5858079207<em>0</em>7</span></li><li><span class="ex__k">Said</span><span class="mono">84635965821</span><span class="ex__k">Heard</span><span class="mono">84635965<em>6</em>21</span></li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Your turn as the clerk</h2><p class="t-lead">There is one way to beat it.</p></div>
+        <a class="btn btn--primary" href="#try">Try the call</a>
+      </div>
+      <p class="close__word" aria-hidden="true">Calling Helga</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">Calling Helga</a>
+          <p class="footer__lede">The task comes from the <a href="https://github.com/nomos-energy/voice-agent">public voice-agent challenge</a> by Nomos. This is an independent demo by Vishal Banwari.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Demo</h3><ul><li><a href="#calls">Recorded calls</a></li><li><a href="#results">Results</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Author</h3><ul><li><a href="https://vishalbanwari.tech">Website</a></li><li><a href="https://github.com/vishalbanwari26/calling-helga">Source</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Vishal Banwari</span><div class="socials"></div></div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="page.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>

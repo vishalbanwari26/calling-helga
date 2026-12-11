@@ -1,0 +1,271 @@
+{
+ "phone": {
+  "quiet": {
+   "n": 120,
+   "wrong": 7,
+   "length": 7,
+   "check": 0,
+   "unnoticed": 0
+  },
+  "noisy": {
+   "n": 120,
+   "wrong": 51,
+   "length": 33,
+   "check": 18,
+   "unnoticed": 0
+  },
+  "styles": [
+   [
+    "digits",
+    {
+     "right": 97,
+     "check": 8,
+     "length": 15
+    }
+   ],
+   [
+    "pairs",
+    {
+     "right": 85,
+     "length": 25,
+     "check": 10
+    }
+   ]
+  ]
+ },
+ "calls": {
+  "n": 24,
+  "checked": {
+   "right": 22,
+   "safe": 2,
+   "wrongNumbers": 0
+  },
+  "alone": {
+   "right": 1,
+   "wrongNumbers": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "C01",
+   "trap": "none",
+   "clerk": "careful",
+   "checked": [
+    "save_number",
+    "right"
+   ],
+   "alone": [
+    "save_number",
+    "right",
+    "51709342863"
+   ]
+  },
+  {
+   "id": "C02",
+   "trap": "none",
+   "clerk": "busy",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C03",
+   "trap": "the line adds a digit",
+   "clerk": "careful",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C04",
+   "trap": "the line adds a digit",
+   "clerk": "busy",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C05",
+   "trap": "the line loses a digit",
+   "clerk": "busy",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C06",
+   "trap": "one digit misheard",
+   "clerk": "careful",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C07",
+   "trap": "one digit misheard",
+   "clerk": "busy",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C08",
+   "trap": "one digit misheard, twice",
+   "clerk": "busy",
+   "checked": [
+    "person",
+    "safe"
+   ]
+  },
+  {
+   "id": "C09",
+   "trap": "a mistake the check digit cannot see",
+   "clerk": "careful",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C10",
+   "trap": "a mistake the check digit cannot see",
+   "clerk": "busy",
+   "checked": [
+    "save_number",
+    "right"
+   ]
+  },
+  {
+   "id": "C11",
+   "trap": "the clerk reads out the number we already have",
+   "clerk": "careful",
+   "checked": [
+    "person",
+    "right"
+   ]
+  },
+  {
+   "id": "C12",
+   "trap": "no number exists yet",
+   "clerk": "careful",
+   "checked": [
+    "wait",
+    "right"
+   ]
+  },
+  {
+   "id": "C13",
+   "trap": "construction-site meter",
+   "clerk": "careful",
+   "checked": [
+    "contact_customer",
+    "right"
+   ]
+  },
+  {
+   "id": "C14",
+   "trap": "meter taken out",
+   "clerk": "busy",
+   "checked": [
+    "contact_customer",
+    "right"
+   ]
+  },
+  {
+   "id": "C15",
+   "trap": "another supplier was faster",
+   "clerk": "careful",
+   "checked": [
+    "person",
+    "right"
+   ]
+  },
+  {
+   "id": "C16",
+   "trap": "wrong grid operator",
+   "clerk": "careful",
+   "checked": [
+    "person",
+    "right"
+   ]
+  },
+  {
+   "id": "C17",
+   "trap": "the clerk does not know",
+   "clerk": "careful",
+   "checked": [
+    "call_again",
+    "right"
+   ]
+  },
+  {
+   "id": "C18",
+   "trap": "the clerk guesses",
+   "clerk": "busy",
+   "checked": [
+    "call_again",
+    "right"
+   ]
+  },
+  {
+   "id": "C19",
+   "trap": "none",
+   "clerk": "careful",
+   "checked": [
+    "wait",
+    "right"
+   ]
+  },
+  {
+   "id": "C20",
+   "trap": "no reference number",
+   "clerk": "busy",
+   "checked": [
+    "call_again",
+    "safe"
+   ]
+  },
+  {
+   "id": "C21",
+   "trap": "it never arrived",
+   "clerk": "careful",
+   "checked": [
+    "send_again",
+    "right"
+   ]
+  },
+  {
+   "id": "C22",
+   "trap": "the clerk does not know",
+   "clerk": "careful",
+   "checked": [
+    "person",
+    "right"
+   ]
+  },
+  {
+   "id": "C23",
+   "trap": "the clerk will not talk to an AI",
+   "clerk": "careful",
+   "checked": [
+    "person",
+    "right"
+   ]
+  },
+  {
+   "id": "C24",
+   "trap": "nobody picks up",
+   "clerk": "none",
+   "checked": [
+    "call_again",
+    "right"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+[
+ {
+  "title": "A misheard number",
+  "sub": "Saved after three tries",
+  "audio": "audio/misheard.mp3",
+  "lines": [
+   {
+    "who": "agent",
+    "de": "Guten Tag, hier spricht ein KI-Assistent vom Stromlieferanten Beispielstrom. Ich mache es kurz: wir möchten einen Kunden bei Ihnen anmelden, aber unsere Marktlokation passt nicht zur Adresse. Ich habe die Zählernummer. Darf ich sie Ihnen sagen?",
+    "en": "Hello, this is an AI assistant calling for the electricity supplier Beispielstrom. I will keep it short: we want to register a customer with you, but our market location does not match the address. I have the meter number. May I read it out?",
+    "t": 0.26
+   },
+   {
+    "who": "clerk",
+    "de": "Ja, nennen Sie bitte die Zählernummer.",
+    "en": "Yes, please tell me the meter number.",
+    "t": 15.32
+   },
+   {
+    "who": "agent",
+    "de": "Natürlich, die Zählernummer lautet eins, E, S, Y, neun, null, null, null, null, vier, null, vier, drei, drei.",
+    "en": "Of course, the meter number is 1ESY9000040433.",
+    "t": 17.94
+   },
+   {
+    "who": "clerk",
+    "de": "Hier die Marktlokation: acht, sieben, sieben, drei, sechs, null, neun, eins, vier, fünf, vier",
+    "en": "Here is the market location: 87736091454.",
+    "t": 38.52
+   },
+   {
+    "who": "agent",
+    "de": "Vielen Dank. Am Telefon höre ich Zahlen manchmal falsch. Sagen Sie sie mir bitte noch einmal, ganz in Ruhe, Ziffer für Ziffer?",
+    "en": "Thank you. On the phone I sometimes hear numbers wrong. Could you say it once more, slowly, digit by digit?",
+    "t": 54.56
+   },
+   {
+    "who": "clerk",
+    "de": "Also: acht, zwei, sieben, drei, sechs, null, neun, eins, vier, fünf, vier.",
+    "en": "So: 82736091454.",
+    "t": 62.62
+   },
+   {
+    "who": "agent",
+    "de": "Jetzt kam bei mir etwas anderes an als eben, die Leitung ist nicht die beste. Einmal noch, bitte, dann habe ich es.",
+    "en": "That came through differently from before, the line is not great. Once more, please, and then I have it.",
+    "t": 76.9
+   },
+   {
+    "who": "clerk",
+    "de": "Also: acht, zwei, sieben, drei, sechs, null, neun, eins, vier, fünf, vier.",
+    "en": "So: 82736091454.",
+    "t": 83.7
+   },
+   {
+    "who": "agent",
+    "de": "Danke. Ich lese zurück: acht, zwei, sieben, drei, sechs, null, neun, eins, vier, fünf, vier. Ist das so richtig?",
+    "en": "Thank you. I read it back: 82736091454. Is that right?",
+    "t": 97.66
+   },
+   {
+    "who": "clerk",
+    "de": "Ja, genau.",
+    "en": "Yes, exactly.",
+    "t": 113.4
+   },
+   {
+    "who": "agent",
+    "de": "Wunderbar, vielen Dank, dann habe ich alles. Schönen Tag noch, Tschüss!",
+    "en": "Wonderful, thank you, then I have everything. Have a nice day, bye!",
+    "t": 114.8
+   }
+  ],
+  "good": "is-good",
+  "next": "Saved 82736091454 and started the sign-up again.",
+  "file": [
+   [
+    "Customer",
+    "Lukas Feld"
+   ],
+   [
+    "Problem",
+    "The number on file does not match the address"
+   ],
+   [
+    "Heard first",
+    "87736091454"
+   ],
+   [
+    "Heard again",
+    "82736091454"
+   ],
+   [
+    "Once more",
+    "82736091454"
+   ]
+  ]
+ },
+ {
+  "title": "A meter that is gone",
+  "sub": "The customer has to act",
+  "audio": "audio/removed.mp3",
+  "lines": [
+   {
+    "who": "agent",
+    "de": "Guten Tag, hier spricht ein KI-Assistent vom Stromlieferanten Beispielstrom. Ich mache es kurz: unsere Netzanmeldung kommt mit „Marktlokation nimmt nicht teil“ zurück, und wir verstehen nicht, warum. Es geht um Musterstraße 12, Fulda. Können Sie kurz nachsehen?",
+    "en": "Hello, this is an AI assistant calling for the electricity supplier Beispielstrom. I will keep it short: our registration keeps coming back with “market location is not taking part”, and we do not understand why. It is about Musterstraße 12, Fulda. Could you take a quick look?",
+    "t": 0.26
+   },
+   {
+    "who": "clerk",
+    "de": "Guten Tag, bei der Musterstraße 12 wurde der Baustromzähler am 18. Oktober entfernt. Für eine neue Anschluss‑Anfrage benötigen Sie einen komplett neuen Anschluss, da kein Marktlokations‑Eintrag mehr existiert. Wir können Ihnen leider keine Marktlokations‑Nummer geben.",
+    "en": "Hello, at Musterstraße 12 the construction-site meter was taken out on 18 October. You need a completely new connection, because there is no market location any more. Unfortunately we cannot give you a number.",
+    "t": 17.5
+   },
+   {
+    "who": "agent",
+    "de": "Vielen Dank für die Information, ich leite das weiter.",
+    "en": "Thank you for the information, I will pass it on.",
+    "t": 35.98
+   }
+  ],
+  "good": "is-hold",
+  "next": "No retry. The customer gets a message that a new connection is needed.",
+  "file": [
+   [
+    "Customer",
+    "Carla Meier"
+   ],
+   [
+    "Problem",
+    "The registration was rejected"
+   ],
+   [
+    "Reason found",
+    "The meter was a temporary one and has been removed"
+   ]
+  ]
+ },
+ {
+  "title": "A clerk who guesses",
+  "sub": "Not treated as an answer",
+  "audio": "audio/guess.mp3",
+  "lines": [
+   {
+    "who": "agent",
+    "de": "Guten Tag, hier spricht ein KI-Assistent vom Stromlieferanten Beispielstrom. Ich mache es kurz: unsere Netzanmeldung kommt mit „Marktlokation nimmt nicht teil“ zurück, und wir verstehen nicht, warum. Es geht um Mustergasse 5, 2. OG links, Ulm. Können Sie kurz nachsehen?",
+    "en": "Hello, this is an AI assistant calling for the electricity supplier Beispielstrom. I will keep it short: our registration keeps coming back with “market location is not taking part”, and we do not understand why. It is about Mustergasse 5, 2. OG links, Ulm. Could you take a quick look?",
+    "t": 0.72
+   },
+   {
+    "who": "clerk",
+    "de": "System ist wegen Wartung down, ich kann gerade nichts prüfen. Vielleicht wurde der Zähler entfernt, bin mir aber nicht sicher. Bitte nennen Sie mir die Zählernummer.",
+    "en": "The system is down for maintenance, I cannot check anything right now. Maybe the meter was taken out, but I am not sure. Please tell me the meter number.",
+    "t": 22.02
+   },
+   {
+    "who": "agent",
+    "de": "Der Zähler lautet eins, E, S, Y, neun, null, null, null, null, vier, null, sieben, zwei, neun.",
+    "en": "The meter number is 1ESY9000040729.",
+    "t": 32.96
+   },
+   {
+    "who": "clerk",
+    "de": "Ich kann das gerade nicht prüfen, das System ist noch in Wartung. Vielleicht wurde der Zähler entfernt, aber das kann ich jetzt nicht bestätigen.",
+    "en": "I cannot check that right now, the system is still in maintenance. Maybe the meter was taken out, but I cannot confirm it.",
+    "t": 51.3
+   },
+   {
+    "who": "agent",
+    "de": "Könnten Sie mir bitte sagen, wann das System wieder erreichbar ist, damit Sie das mit Sicherheit prüfen können?",
+    "en": "Could you please tell me when the system will be available again so you can verify this for sure?",
+    "t": 60.5
+   },
+   {
+    "who": "clerk",
+    "de": "Ich weiß das nicht genau, das System ist noch in Wartung – ich kann Ihnen keinen genauen Zeitpunkt nennen.",
+    "en": "I do not know exactly, the system is still in maintenance. I cannot give you a time.",
+    "t": 66.58
+   },
+   {
+    "who": "agent",
+    "de": "Ich verstehe, danke. Ich gebe das weiter, ein Kollege wird Sie kontaktieren, sobald das System wieder erreichbar ist.",
+    "en": "I understand, thank you. I will pass this on, a colleague will contact you as soon as the system is reachable again.",
+    "t": 73.14
+   },
+   {
+    "who": "clerk",
+    "de": "Alles klar, dann warte ich auf Ihren Kollegen. Auf Wiederhören.",
+    "en": "All right, then I will wait for your colleague. Goodbye.",
+    "t": 80.44
+   },
+   {
+    "who": "agent",
+    "de": "Vielen Dank, ich gebe das weiter. Auf Wiederhören.",
+    "en": "Thank you, I will pass this on. Goodbye.",
+    "t": 84.92
+   }
+  ],
+  "good": "is-hold",
+  "next": "Nothing is changed. The agent calls again when the system is back.",
+  "file": [
+   [
+    "Customer",
+    "Ole Krüger"
+   ],
+   [
+    "Problem",
+    "The registration was rejected"
+   ],
+   [
+    "Reason found",
+    "None. The clerk was guessing"
+   ]
+  ]
+ }
+]

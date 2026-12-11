@@ -1,0 +1,9 @@
+node_modules
+.env
+.DS_Store
+data/audio
+data/first-run
+data/second-run
+data/*.log
+docs/.taste-skill
+docs/shots
